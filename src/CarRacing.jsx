@@ -88,7 +88,6 @@ const CarRacing = () => {
     });
   }, []);
 
-  // Fixed UI Interval to track High Score live
   useEffect(() => {
     const uiInterval = setInterval(() => {
       if (!gameOver) {
@@ -163,14 +162,31 @@ const CarRacing = () => {
         obj.y += stats.baseSpeed;
         const hit = stats.playerX < obj.x + obj.w - 8 && stats.playerX + CAR_W > obj.x + 8 &&
                     stats.playerY < obj.y + obj.h - 10 && stats.playerY + CAR_H > obj.y + 10;
+        
         if (hit) {
-          if (obj.type === 'fuel') { stats.fuel = Math.min(100, stats.fuel + 35); return false; }
-          if (obj.type === 'repair') { stats.hp = Math.min(100, stats.hp + 40); return false; }
-          if (obj.type === 'pothole') { stats.hp -= 20; return false; }
+          if (obj.type === 'fuel') { 
+            stats.fuel = Math.min(100, stats.fuel + 35); 
+            stats.effects.push({ x: stats.playerX, y: stats.playerY, text: '+FUEL', life: 30, color: '0, 255, 0', size: 20 });
+            return false; 
+          }
+          if (obj.type === 'repair') {
+            stats.hp = Math.min(100, stats.hp + 40);
+            stats.effects.push({ x: stats.playerX, y: stats.playerY, text: 'FIXED', life: 30, color: '200, 200, 200', size: 20 });
+            return false;
+          }
+          if (obj.type === 'pothole') {
+            stats.hp -= 20;
+            stats.effects.push({ x: stats.playerX, y: stats.playerY, text: 'IMPACT', life: 30, color: '255, 80, 80', size: 20 });
+            return false;
+          }
           else { setReason('WRECKED!'); setGameOver(true); }
         }
+        
         if (obj.y > ROAD_HEIGHT + 10) { 
-          if(obj.type === 'enemy') { setScore(s => s + 10); }
+          if(obj.type === 'enemy') { 
+            setScore(s => s + 10); 
+            stats.effects.push({ x: stats.playerX + 10, y: stats.playerY - 20, text: '+10', life: 25, color: '180, 180, 180', size: 16 });
+          }
           return false; 
         }
         return true;
