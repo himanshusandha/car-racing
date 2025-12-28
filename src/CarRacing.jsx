@@ -45,7 +45,7 @@ const CarRacing = () => {
   const [score, setScore] = useState(0);
   const [fuelUI, setFuelUI] = useState(100);
   const [hpUI, setHpUI] = useState(100);
-  const [highScore] = useState(localStorage.getItem('carRacerHighScore') || 0);
+  const [highScore, setHighScore] = useState(parseInt(localStorage.getItem('carRacerHighScore')) || 0);
   const [scale, setScale] = useState(1);
 
   const ROAD_WIDTH = 300;
@@ -88,12 +88,17 @@ const CarRacing = () => {
     });
   }, []);
 
+  // Fixed UI Interval to track High Score live
   useEffect(() => {
     const uiInterval = setInterval(() => {
       if (!gameOver) {
-        setFuelUI(gameStats.current.fuel);
-        setHpUI(gameStats.current.hp);
-        if (score > highScore) localStorage.setItem('carRacerHighScore', score);
+        setFuelUI(Math.max(0, gameStats.current.fuel));
+        setHpUI(Math.max(0, gameStats.current.hp));
+        
+        if (score > highScore) {
+          setHighScore(score);
+          localStorage.setItem('carRacerHighScore', score.toString());
+        }
       }
     }, 100);
     return () => clearInterval(uiInterval);
@@ -233,7 +238,7 @@ const CarRacing = () => {
     window.addEventListener('keyup', (e) => handleKey(e, false));
     draw();
     return () => { cancelAnimationFrame(animationFrameId); window.removeEventListener('keydown', handleKey); window.removeEventListener('keyup', handleKey); };
-  }, [gameOver, score]);
+  }, [gameOver, score, highScore]);
 
   const resetGame = () => {
     const stats = gameStats.current;
@@ -289,7 +294,7 @@ const mainWrapper = { display: 'flex', flexDirection: 'column', alignItems: 'cen
 const topUI = { display: 'flex', width: '300px', marginBottom: '15px', fontFamily: 'monospace', alignItems: 'center' };
 const barLabel = { fontSize: '11px', fontWeight: 'bold', color: '#666', marginBottom: '2px' };
 const barBG = { width: '120px', height: '8px', backgroundColor: '#111', borderRadius: '4px', overflow: 'hidden', border: '1px solid #222' };
-const barFill = { height: '100%', transition: 'width: 0.2s ease-out' };
+const barFill = { height: '100%', transition: 'width 0.2s ease-out' };
 const scoreSide = { textAlign: 'right', flex: 1 };
 const stage = { position: 'relative', border: '4px solid #222', borderRadius: '20px', overflow: 'hidden', boxShadow: '0 0 50px rgba(0,255,100,0.05)' };
 const desktopHint = { color: '#333', fontSize: '10px', marginTop: '12px', letterSpacing: '1px', fontFamily: 'monospace' };
