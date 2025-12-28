@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Road background -->
+  <rect width="64" height="64" rx="8" fill="#1a1a2e"/>
+  
+  <!-- Road markings -->
+  <rect x="30" y="8" width="4" height="10" fill="#ffcc00"/>
+  <rect x="30" y="24" width="4" height="10" fill="#ffcc00"/>
+  <rect x="30" y="40" width="4" height="10" fill="#ffcc00"/>
+  
+  <!-- Race car body -->
+  <path d="M20 32 L22 26 L42 26 L44 32 L46 34 L46 42 L18 42 L18 34 Z" fill="#e63946"/>
+  
+  <!-- Car windshield -->
+  <path d="M24 26 L26 22 L38 22 L40 26 Z" fill="#4cc9f0"/>
+  
+  <!-- Car details -->
+  <rect x="22" y="28" width="6" height="3" rx="1" fill="#ffcc00"/>
+  <rect x="36" y="28" width="6" height="3" rx="1" fill="#ffcc00"/>
+  
+  <!-- Wheels -->
+  <circle cx="24" cy="44" r="5" fill="#2b2d42"/>
+  <circle cx="24" cy="44" r="2" fill="#8d99ae"/>
+  <circle cx="40" cy="44" r="5" fill="#2b2d42"/>
+  <circle cx="40" cy="44" r="2" fill="#8d99ae"/>
+  
+  <!-- Speed lines -->
+  <rect x="8" y="30" width="8" height="2" rx="1" fill="#4cc9f0" opacity="0.7"/>
+  <rect x="10" y="36" width="6" height="2" rx="1" fill="#4cc9f0" opacity="0.5"/>
+  <rect x="48" y="30" width="8" height="2" rx="1" fill="#4cc9f0" opacity="0.7"/>
+  <rect x="50" y="36" width="6" height="2" rx="1" fill="#4cc9f0" opacity="0.5"/>
+</svg>
